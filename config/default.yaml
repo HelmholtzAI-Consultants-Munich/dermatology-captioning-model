@@ -1,0 +1,48 @@
+# Every path is relative to paths.root unless it is absolute.
+paths:
+  root: .
+  images: data/images              # one directory holding every image
+  captions: data/captions.jsonl    # synthetic captions, one record per line
+  annotations: data/annotations    # the dermatologist's captions
+  splits: data/splits              # partition files written by `dermcap split`
+  checkpoints: checkpoints
+  results: results
+
+model:
+  base: google/gemma-3-12b-pt
+  supervising: gpt-4o              # the model that captions the public images
+  tagging: gpt-4o                  # inserts tags into existing captions
+
+metric:
+  backend: minilm                  # minilm | mpnet | sapbert | biomedbert
+
+data:
+  split_fractions: [0.8, 0.15, 0.05]
+  split_seed: 0
+  out_of_domain_counts: [700, 200, 100]
+  dedup_threshold: 5
+  tones: [1, 2, 3, 4, 5, 6, 7, 8]
+  candidates_per_tone: 50          # pool the clinician selects from
+  annotate_per_tone:
+    fine_tune: 25
+    selection: 5
+  test_per_tone: 15
+
+training:
+  epochs: 15                       # stage one; stage two uses 20
+  effective_batch_size: 32
+  micro_batch_size: 2
+  learning_rate: 5.0e-5
+  max_learning_rate: 1.0e-4
+  gradient_clip: 1.0
+  checkpoints_per_epoch: 3
+  lora_rank: 64
+  lora_alpha: 16
+  lora_dropout: 0.1
+  seed: 0
+
+evaluation:
+  batch_size: 4
+  max_new_tokens: 1000
+  bootstrap_replicates: 5000
+  bootstrap_seed: 0
