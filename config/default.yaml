@@ -10,8 +10,9 @@ paths:
 
 model:
   base: google/gemma-3-12b-pt
-  supervising: gpt-4o              # the model that captions the public images
-  tagging: gpt-4o                  # inserts tags into existing captions
+  supervising: gpt-5.4             # the model that captions the public images
+  tagging: gpt-5.4                 # inserts tags into existing captions
+  skin_tone: gpt-4.1               # assigns Monk Skin Tone values
 
 metric:
   backend: minilm                  # minilm | mpnet | sapbert | biomedbert
