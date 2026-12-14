@@ -8,4 +8,7 @@ peft>=0.11
 sentence-transformers>=3.0
 lightning>=2.2
 openai>=1.40
+nltk>=3.8
+rouge-score>=0.1.2
+bert-score>=0.3.13
 pytest>=7.0

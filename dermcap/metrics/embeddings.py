@@ -11,9 +11,7 @@ BACKENDS: Dict[str, Dict[str, str]] = {
                    "pooling": "mean"},
 }
 
-#: Longest phrase, in tokens, that a component is expected to need.
 MAX_TOKENS = 32
-
 
 class Encoder:
 
@@ -65,11 +63,9 @@ class Encoder:
                 table[phrase] = vector
         return table
 
-
 @lru_cache(maxsize=4)
 def get_encoder(backend: str = "minilm") -> Encoder:
     return Encoder(backend)
-
 
 def cosine(a, b) -> float:
     if a is None or b is None:

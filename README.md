@@ -40,7 +40,23 @@ score("<d>Multiple</d> <c>papules</c> on the <l>cheeks</l>.",
 | `dermcap/metrics/` | *Concept Match*, discriminative range, MACS, bootstrap |
 | `dermcap/data/` | splitting, perceptual deduplication, supervision |
 | `dermcap/model/` | LoRA fine-tuning, generation, checkpoint selection |
+| `dermcap/analysis/` | the tables and statistics reported in the paper |
 | `config/default.yaml` | every path and hyperparameter |
+
+## Reproducing the reported numbers
+
+| paper | call |
+|---|---|
+| Table 1 and Table 2 | `analysis.discriminative_table`, `analysis.macs_table` |
+| Section 2.1 component F1 | `metrics.concept_match.f1_batch` |
+| Section 2.2 pretraining effect | `metrics.reference_points.two_level_bootstrap` |
+| Section 2.3 component ROC | `metrics.agreement.component_roc` |
+| Section 2.5 backend agreement | `analysis.backend_table` |
+| Section 2.6 skin tone | `analysis.tone_association` |
+| Section 2.7 clinical retention | `analysis.retention` |
+
+Monk skin tone labels come from `data.skin_tone.label_many`. Bootstraps take
+the seed and replicate count used in the paper as their defaults.
 
 ## Data and weights
 

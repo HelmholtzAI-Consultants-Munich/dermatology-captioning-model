@@ -45,3 +45,27 @@ def bootstrap_interval(values: Sequence[float], groups: Sequence = None,
         draws.append(float(statistic(values[rows])))
     low, high = np.percentile(draws, [2.5, 97.5])
     return {"estimate": float(statistic(values)), "low": float(low), "high": float(high)}
+
+
+def two_level_bootstrap(first, second, replicates: int = 5000,
+                        seed: int = 20260819) -> Dict[str, float]:
+    first = np.asarray(first, dtype=float)
+    second = np.asarray(second, dtype=float)
+    if first.ndim != 2 or second.ndim != 2:
+        raise ValueError("expected runs by items matrices")
+    if first.shape[1] != second.shape[1]:
+        raise ValueError("both conditions must cover the same items")
+    point = float(first.mean(axis=0).mean() - second.mean(axis=0).mean())
+    items = first.shape[1]
+    rng = np.random.default_rng(seed)
+    draws = np.empty(replicates)
+    for k in range(replicates):
+        picked = rng.integers(0, items, items)
+        a = rng.integers(0, first.shape[0], first.shape[0])
+        b = rng.integers(0, second.shape[0], second.shape[0])
+        draws[k] = (first[np.ix_(a, picked)].mean(axis=0).mean()
+                    - second[np.ix_(b, picked)].mean(axis=0).mean())
+    low, high = np.percentile(draws, [2.5, 97.5])
+    share = float((draws > 0).mean())
+    return {"estimate": point, "low": float(low), "high": float(high),
+            "p": float(2 * min(share, 1.0 - share))}

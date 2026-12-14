@@ -1,4 +1,3 @@
-#: Morphology, surface, shape, pattern and pigmentation terms.
 CONCEPTS = [
     "Vesicle", "Papule", "Macule", "Plaque", "Abscess", "Pustule", "Bulla",
     "Patch", "Nodule", "Wheal", "Tumor", "Blister", "Ulcer", "Crust",
@@ -14,7 +13,6 @@ CONCEPTS = [
     "Collarette of scales", "Subcutaneous masses",
 ]
 
-#: Body sites. More precise sites than these are permitted.
 LOCATIONS = [
     "Face", "Scalp", "Vertex", "Hairline", "Forehead", "Eyelids", "Sclerae",
     "Nose", "Cheeks", "Chin", "Ear", "Ear helix", "Lips", "Upper lip",
@@ -30,14 +28,12 @@ LOCATIONS = [
     "Penis", "Glans penis", "Preputium", "Shaft of the penis", "Scrotum",
 ]
 
-#: How lesions are spread over the body.
 DISTRIBUTIONS = [
     "Symmetrical", "Localized", "Diffused", "Disseminated", "Linear",
     "Solitary", "Multiple", "Grouped", "Grouped islands", "Geographical",
     "Multiple disseminated", "Multiple grouped", "Multiple linear",
 ]
 
-#: Tag name for each component type, as it appears in a caption.
 TAGS = {"c": "concepts", "l": "locations", "d": "distributions"}
 
 VOCABULARIES = {"concepts": CONCEPTS, "locations": LOCATIONS,

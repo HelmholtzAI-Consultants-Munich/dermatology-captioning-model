@@ -43,3 +43,31 @@ Mark dermatological concepts and colours with <c>, body sites with <l> and
 distributions with <d>. Do not reword, reorder, add or remove any text: with
 the tags removed the caption must be identical to the input.
 """
+
+SKIN_TONE_INSTRUCTION = """\
+You are an AI assistant specializing in dermatology image annotations.
+Your task is to generate a Monk Skin Tone Scale classification for the
+attached image.
+Provide the answer in the form of a JSON dictionary (and only return the
+dictionary) with the following keys:
+"scale" - Monk Skin Tone Scale rating, ranging from 1, representing the
+fairest complexion, to 10, representing the darkest complexion.
+"valid_scale" - true if you think the skin color can accurately be extracted
+from the image. If the lighting conditions are poor or you are unable to
+classify the skin due to various reasons, set this field to false.
+
+Here are the HSL values of the reference tones for skin:
+1 - hsl(30deg, 50%, 92.9%)
+2 - hsl(30deg, 50%, 90.6%)
+3 - hsl(40deg, 70.9%, 89.2%)
+4 - hsl(40deg, 53.3%, 82.4%)
+5 - hsl(36deg, 44.8%, 71.6%)
+6 - hsl(32.4deg, 30.1%, 48.2%)
+7 - hsl(23.8deg, 32%, 38.6%)
+8 - hsl(17.7deg, 29.7%, 29%)
+9 - hsl(26.3deg, 16%, 19.6%)
+10 - hsl(26.7deg, 12.3%, 14.3%)
+
+The Monk scale is an ordinal scale, so for each entry of the scale, a higher
+entry represents darker skin, and a lower entry represents fairer skin.
+"""
